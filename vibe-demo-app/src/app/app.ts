@@ -11,6 +11,7 @@ import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatSidenav } from '@angular/material/sidenav';
 import { ProfileDialogComponent } from './components/profile-dialog/profile-dialog';
+import { ThemeService } from './services/theme';
 
 @Component({
   selector: 'app-root',
@@ -33,7 +34,10 @@ import { ProfileDialogComponent } from './components/profile-dialog/profile-dial
 export class App {
   @ViewChild('sidenav') sidenav!: MatSidenav;
 
-  constructor(private dialog: MatDialog) {}
+  constructor(
+    private dialog: MatDialog,
+    public themeService: ThemeService
+  ) {}
 
   openProfileDialog(): void {
     this.dialog.open(ProfileDialogComponent, {
@@ -43,5 +47,9 @@ export class App {
       disableClose: false,
       autoFocus: false
     });
+  }
+
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
   }
 }

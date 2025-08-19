@@ -6,30 +6,355 @@
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 
-html {
-  @include mat.theme((
-    color: (
-      primary: mat.$rose-palette,
-      tertiary: mat.$red-palette,
-    ),
-    typography: Roboto,
-    density: 0,
-  ));
+// Include the common styles for Angular Material
+@include mat.core();
+
+// Define the light theme
+$light-primary: mat.define-palette(mat.$indigo-palette);
+$light-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+$light-warn: mat.define-palette(mat.$red-palette);
+
+$light-theme: mat.define-light-theme((
+  color: (
+    primary: $light-primary,
+    accent: $light-accent,
+    warn: $light-warn,
+  ),
+  typography: mat.define-typography-config(),
+  density: 0,
+));
+
+// Define the dark theme
+$dark-primary: mat.define-palette(mat.$blue-grey-palette);
+$dark-accent: mat.define-palette(mat.$amber-palette, A200, A100, A400);
+$dark-warn: mat.define-palette(mat.$deep-orange-palette);
+
+$dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $dark-primary,
+    accent: $dark-accent,
+    warn: $dark-warn,
+  ),
+  typography: mat.define-typography-config(),
+  density: 0,
+));
+
+// Apply the light theme by default
+@include mat.all-component-themes($light-theme);
+
+// Apply dark theme when .dark-theme class is present
+.dark-theme {
+  @include mat.all-component-colors($dark-theme);
+  
+  // Override specific component colors for better dark mode support
+  .mat-mdc-card {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-card-title,
+  .mat-mdc-card-subtitle {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-card-content {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-list-item {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-list-item .mdc-list-item__content {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-menu-panel {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-menu-item {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-menu-item:hover {
+    background-color: #2d2d2d !important;
+  }
+  
+  .mat-mdc-toolbar {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-sidenav {
+    background-color: #2d2d2d !important;
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-divider {
+    border-color: #404040 !important;
+  }
+  
+  .mat-mdc-form-field {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-form-field-label {
+    color: #b0b0b0 !important;
+  }
+  
+  .mat-mdc-input-element {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-select-value {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-select-arrow {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-table {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-header-cell {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-cell {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-paginator {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-button {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-raised-button {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-icon-button {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-fab {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-mini-fab {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-slide-toggle {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-checkbox {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-radio-button {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-slider {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-progress-bar {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-progress-spinner {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-snack-bar-container {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-dialog-container {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-dialog-title {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-dialog-content {
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-tooltip {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+  }
 }
 
-body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
-  margin: 0;
+// Light theme specific overrides
+.light-theme {
+  .mat-mdc-card {
+    background-color: #ffffff !important;
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-card-title,
+  .mat-mdc-card-subtitle {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-card-content {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-list-item {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-list-item .mdc-list-item__content {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-menu-panel {
+    background-color: #ffffff !important;
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-menu-item {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-menu-item:hover {
+    background-color: #f5f5f5 !important;
+  }
+  
+  .mat-mdc-toolbar {
+    background-color: #3f51b5 !important;
+    color: #ffffff !important;
+  }
+  
+  .mat-mdc-sidenav {
+    background-color: #fafafa !important;
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-divider {
+    border-color: #e0e0e0 !important;
+  }
+  
+  .mat-mdc-form-field {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-form-field-label {
+    color: #757575 !important;
+  }
+  
+  .mat-mdc-input-element {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-select-value {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-select-arrow {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-table {
+    background-color: #ffffff !important;
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-header-cell {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-cell {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-paginator {
+    background-color: #ffffff !important;
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-button {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-raised-button {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-icon-button {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-fab {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-mini-fab {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-slide-toggle {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-checkbox {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-radio-button {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-slider {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-progress-bar {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-progress-spinner {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-snack-bar-container {
+    background-color: #ffffff !important;
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-dialog-container {
+    background-color: #ffffff !important;
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-dialog-title {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-dialog-content {
+    color: #212121 !important;
+  }
+  
+  .mat-mdc-tooltip {
+    background-color: #ffffff !important;
+    color: #212121 !important;
+  }
 }

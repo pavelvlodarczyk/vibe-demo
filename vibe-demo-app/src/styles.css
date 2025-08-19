@@ -1,4 +1,195 @@
 /* You can add global styles to this file, and also import other style files */
+/* Custom Material Design theme is imported in angular.json */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+/* Global CSS Variables */
+:root {
+  /* Light Theme Colors */
+  --primary-color: #3f51b5;
+  --primary-light: #757de8;
+  --primary-dark: #002984;
+  --accent-color: #ff4081;
+  --accent-light: #ff79b0;
+  --accent-dark: #c60055;
+  
+  /* Background Colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #fafafa;
+  --bg-card: #ffffff;
+  --bg-toolbar: #ffffff;
+  --bg-sidenav: #fafafa;
+  
+  /* Text Colors */
+  --text-primary: #212121;
+  --text-secondary: #757575;
+  --text-tertiary: #9e9e9e;
+  --text-on-primary: #212121;
+  --text-on-accent: #ffffff;
+  
+  /* Border Colors */
+  --border-color: #e0e0e0;
+  --border-light: #f0f0f0;
+  
+  /* Shadow Colors */
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --shadow-color-light: rgba(0, 0, 0, 0.05);
+  
+  /* Status Colors */
+  --success-color: #4caf50;
+  --warning-color: #ff9800;
+  --error-color: #f44336;
+  --info-color: #2196f3;
+}
+
+/* Dark Theme Colors */
+.dark-theme {
+  /* Dark Theme Colors */
+  --primary-color: #5c6bc0;
+  --primary-light: #8e99f3;
+  --primary-dark: #26418f;
+  --accent-color: #ff4081;
+  --accent-light: #ff79b0;
+  --accent-dark: #c60055;
+  
+  /* Background Colors */
+  --bg-primary: #121212;
+  --bg-secondary: #1e1e1e;
+  --bg-tertiary: #2d2d2d;
+  --bg-card: #1e1e1e;
+  --bg-toolbar: #1e1e1e;
+  --bg-sidenav: #2d2d2d;
+  
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #808080;
+  --text-on-primary: #ffffff;
+  --text-on-accent: #ffffff;
+  
+  /* Border Colors */
+  --border-color: #404040;
+  --border-light: #2d2d2d;
+  
+  /* Shadow Colors */
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --shadow-color-light: rgba(0, 0, 0, 0.2);
+  
+  /* Status Colors */
+  --success-color: #66bb6a;
+  --warning-color: #ffb74d;
+  --error-color: #ef5350;
+  --info-color: #42a5f5;
+}
+
+/* Light Theme Colors (explicit class) */
+.light-theme {
+  /* Light Theme Colors */
+  --primary-color: #3f51b5;
+  --primary-light: #757de8;
+  --primary-dark: #002984;
+  --accent-color: #ff4081;
+  --accent-light: #ff79b0;
+  --accent-dark: #c60055;
+  
+  /* Background Colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #fafafa;
+  --bg-card: #ffffff;
+  --bg-toolbar: #ffffff;
+  --bg-sidenav: #fafafa;
+  
+  /* Text Colors */
+  --text-primary: #212121;
+  --text-secondary: #757575;
+  --text-tertiary: #9e9e9e;
+  --text-on-primary: #212121;
+  --text-on-accent: #ffffff;
+  
+  /* Border Colors */
+  --border-color: #e0e0e0;
+  --border-light: #f0f0f0;
+  
+  /* Shadow Colors */
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --shadow-color-light: rgba(0, 0, 0, 0.05);
+  
+  /* Status Colors */
+  --success-color: #4caf50;
+  --warning-color: #ff9800;
+  --error-color: #f44336;
+  --info-color: #2196f3;
+}
+
+/* Global theme styles */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Ensure theme classes are applied to html element */
+html.light-theme {
+  color-scheme: light;
+}
+
+html.dark-theme {
+  color-scheme: dark;
+}
+
+/* Global transitions for theme switching */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Global text color inheritance */
+html, body, div, span, p, h1, h2, h3, h4, h5, h6 {
+  color: inherit;
+}
+
+/* Force text colors for all elements */
+.dark-theme * {
+  color: var(--text-primary);
+}
+
+.light-theme * {
+  color: var(--text-primary);
+}
+
+/* Ensure proper inheritance for all text elements */
+.dark-theme h1, .dark-theme h2, .dark-theme h3, .dark-theme h4, .dark-theme h5, .dark-theme h6,
+.dark-theme p, .dark-theme span, .dark-theme div, .dark-theme label, .dark-theme small {
+  color: var(--text-primary) !important;
+}
+
+.light-theme h1, .light-theme h2, .light-theme h3, .light-theme h4, .light-theme h5, .light-theme h6,
+.light-theme p, .light-theme span, .light-theme div, .light-theme label, .light-theme small {
+  color: var(--text-primary) !important;
+}
+
+/* Additional Material Design overrides for better theme support */
+.dark-theme .mat-mdc-list-item .mdc-list-item__content {
+  color: var(--text-primary) !important;
+}
+
+.dark-theme .mat-mdc-card-title,
+.dark-theme .mat-mdc-card-subtitle {
+  color: var(--text-primary) !important;
+}
+
+.dark-theme .mat-mdc-card-content {
+  color: var(--text-primary) !important;
+}
+
+.light-theme .mat-mdc-list-item .mdc-list-item__content {
+  color: var(--text-primary) !important;
+}
+
+.light-theme .mat-mdc-card-title,
+.light-theme .mat-mdc-card-subtitle {
+  color: var(--text-primary) !important;
+}
+
+.light-theme .mat-mdc-card-content {
+  color: var(--text-primary) !important;
+}

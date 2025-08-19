@@ -7,6 +7,16 @@
     <span class="header-title">Admin Panel</span>
     <span class="spacer"></span>
     
+    <!-- Theme Toggle Button -->
+    <button 
+      mat-icon-button 
+      (click)="toggleTheme()" 
+      class="theme-toggle-button" 
+      [matTooltip]="themeService.isDarkMode() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+    >
+      <mat-icon>{{ themeService.isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+    
     <!-- Profile Button -->
     <button mat-icon-button (click)="openProfileDialog()" class="profile-button" matTooltip="View Profile">
       <mat-icon>account_circle</mat-icon>
