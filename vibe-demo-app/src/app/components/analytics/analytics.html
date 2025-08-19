@@ -1,0 +1,219 @@
+<div class="analytics-container">
+  <!-- Header Section -->
+  <div class="analytics-header">
+    <div class="header-content">
+      <h1 class="page-title">Analytics Dashboard</h1>
+      <p class="page-subtitle">Comprehensive insights and performance metrics</p>
+    </div>
+    <div class="header-actions">
+      <mat-form-field appearance="outline" class="date-range">
+        <mat-label>Date Range</mat-label>
+        <mat-select>
+          <mat-option value="7">Last 7 days</mat-option>
+          <mat-option value="30">Last 30 days</mat-option>
+          <mat-option value="90">Last 90 days</mat-option>
+          <mat-option value="365">Last year</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <button mat-raised-button color="primary">
+        <mat-icon>download</mat-icon>
+        Export Report
+      </button>
+    </div>
+  </div>
+
+  <!-- Key Metrics -->
+  <div class="metrics-grid">
+    <mat-card class="metric-card">
+      <mat-card-content>
+        <div class="metric-content">
+          <div class="metric-icon traffic">
+            <mat-icon>trending_up</mat-icon>
+          </div>
+          <div class="metric-details">
+            <h3 class="metric-value">2.4M</h3>
+            <p class="metric-label">Page Views</p>
+            <span class="metric-change positive">+12.5% vs last period</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="metric-card">
+      <mat-card-content>
+        <div class="metric-content">
+          <div class="metric-icon conversion">
+            <mat-icon>person_add</mat-icon>
+          </div>
+          <div class="metric-details">
+            <h3 class="metric-value">15.2%</h3>
+            <p class="metric-label">Conversion Rate</p>
+            <span class="metric-change positive">+2.1% vs last period</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="metric-card">
+      <mat-card-content>
+        <div class="metric-content">
+          <div class="metric-icon revenue">
+            <mat-icon>attach_money</mat-icon>
+          </div>
+          <div class="metric-details">
+            <h3 class="metric-value">$89.2K</h3>
+            <p class="metric-label">Revenue</p>
+            <span class="metric-change positive">+8.7% vs last period</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="metric-card">
+      <mat-card-content>
+        <div class="metric-content">
+          <div class="metric-icon bounce">
+            <mat-icon>exit_to_app</mat-icon>
+          </div>
+          <div class="metric-details">
+            <h3 class="metric-value">32.1%</h3>
+            <p class="metric-label">Bounce Rate</p>
+            <span class="metric-change negative">+1.2% vs last period</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-grid">
+    <!-- Traffic Chart -->
+    <mat-card class="chart-card large">
+      <mat-card-header>
+        <mat-card-title>Traffic Overview</mat-card-title>
+        <mat-card-subtitle>Daily page views and unique visitors</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-placeholder">
+          <mat-icon class="chart-icon">show_chart</mat-icon>
+          <p>Line chart showing traffic trends over time</p>
+          <p class="chart-note">Integration with Chart.js or D3.js</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- User Demographics -->
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title>User Demographics</mat-card-title>
+        <mat-card-subtitle>Age and gender distribution</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-placeholder">
+          <mat-icon class="chart-icon">pie_chart</mat-icon>
+          <p>Pie chart showing user demographics</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Geographic Distribution -->
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title>Geographic Distribution</mat-card-title>
+        <mat-card-subtitle>Users by country/region</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-placeholder">
+          <mat-icon class="chart-icon">public</mat-icon>
+          <p>Map visualization of user locations</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Device Usage -->
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title>Device Usage</mat-card-title>
+        <mat-card-subtitle>Traffic by device type</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-placeholder">
+          <mat-icon class="chart-icon">devices</mat-icon>
+          <p>Bar chart showing device distribution</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Performance Metrics -->
+  <div class="performance-section">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Performance Metrics</mat-card-title>
+        <mat-card-subtitle>Key performance indicators</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="performance-grid">
+          <div class="performance-item">
+            <div class="performance-label">Average Session Duration</div>
+            <div class="performance-value">4m 32s</div>
+            <div class="performance-change positive">+12%</div>
+          </div>
+          <div class="performance-item">
+            <div class="performance-label">Pages per Session</div>
+            <div class="performance-value">3.2</div>
+            <div class="performance-change positive">+8%</div>
+          </div>
+          <div class="performance-item">
+            <div class="performance-label">New vs Returning Users</div>
+            <div class="performance-value">65% / 35%</div>
+            <div class="performance-change neutral">0%</div>
+          </div>
+          <div class="performance-item">
+            <div class="performance-label">Mobile vs Desktop</div>
+            <div class="performance-value">58% / 42%</div>
+            <div class="performance-change positive">+5% mobile</div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Top Pages -->
+  <div class="top-pages-section">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Top Performing Pages</mat-card-title>
+        <mat-card-subtitle>Most visited pages this period</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          <mat-list-item>
+            <mat-icon matListItemIcon color="primary">home</mat-icon>
+            <div matListItemTitle>/home</div>
+            <div matListItemLine>45,234 views</div>
+            <div matListItemMeta>+12%</div>
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListItemIcon color="accent">shopping_cart</mat-icon>
+            <div matListItemTitle>/products</div>
+            <div matListItemLine>32,156 views</div>
+            <div matListItemMeta>+8%</div>
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListItemIcon color="warn">info</mat-icon>
+            <div matListItemTitle>/about</div>
+            <div matListItemLine>18,943 views</div>
+            <div matListItemMeta>+15%</div>
+          </mat-list-item>
+          <mat-list-item>
+            <mat-icon matListItemIcon>contact_support</mat-icon>
+            <div matListItemTitle>/contact</div>
+            <div matListItemLine>12,567 views</div>
+            <div matListItemMeta>+5%</div>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

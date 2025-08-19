@@ -1,0 +1,153 @@
+<div class="profile-dialog">
+  <!-- Header -->
+  <div class="dialog-header">
+    <h2 mat-dialog-title>User Profile</h2>
+    <button mat-icon-button mat-dialog-close class="close-button">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Profile Content -->
+  <mat-dialog-content class="dialog-content">
+    <div class="profile-section">
+      <!-- Avatar and Basic Info -->
+      <div class="profile-header">
+        <div class="avatar-container">
+          <div class="avatar">
+            <mat-icon>account_circle</mat-icon>
+          </div>
+          <button mat-icon-button class="edit-avatar-btn">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </div>
+        <div class="user-info">
+          <h3 class="user-name">John Doe</h3>
+          <p class="user-role">Administrator</p>
+          <p class="user-email">john.doe@example.com</p>
+        </div>
+      </div>
+
+      <!-- Profile Details -->
+      <div class="profile-details">
+        <mat-card class="detail-card">
+          <mat-card-header>
+            <mat-card-title>Personal Information</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Full Name</label>
+                <span>John Michael Doe</span>
+              </div>
+              <div class="detail-item">
+                <label>Email</label>
+                <span>john.doe@example.com</span>
+              </div>
+              <div class="detail-item">
+                <label>Phone</label>
+                <span>+1 (555) 123-4567</span>
+              </div>
+              <div class="detail-item">
+                <label>Location</label>
+                <span>New York, NY</span>
+              </div>
+              <div class="detail-item">
+                <label>Department</label>
+                <span>IT Administration</span>
+              </div>
+              <div class="detail-item">
+                <label>Employee ID</label>
+                <span>EMP-2024-001</span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Account Information -->
+        <mat-card class="detail-card">
+          <mat-card-header>
+            <mat-card-title>Account Information</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Username</label>
+                <span>johndoe</span>
+              </div>
+              <div class="detail-item">
+                <label>Role</label>
+                <span class="role-badge admin">Administrator</span>
+              </div>
+              <div class="detail-item">
+                <label>Status</label>
+                <span class="status-badge active">Active</span>
+              </div>
+              <div class="detail-item">
+                <label>Member Since</label>
+                <span>January 15, 2024</span>
+              </div>
+              <div class="detail-item">
+                <label>Last Login</label>
+                <span>Today at 10:30 AM</span>
+              </div>
+              <div class="detail-item">
+                <label>Login Count</label>
+                <span>1,247</span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Security Settings -->
+        <mat-card class="detail-card">
+          <mat-card-header>
+            <mat-card-title>Security Settings</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="security-items">
+              <div class="security-item">
+                <div class="security-info">
+                  <mat-icon>lock</mat-icon>
+                  <div>
+                    <h4>Two-Factor Authentication</h4>
+                    <p>Add an extra layer of security to your account</p>
+                  </div>
+                </div>
+                <mat-slide-toggle color="primary"></mat-slide-toggle>
+              </div>
+              <div class="security-item">
+                <div class="security-info">
+                  <mat-icon>notifications</mat-icon>
+                  <div>
+                    <h4>Login Notifications</h4>
+                    <p>Get notified of new login attempts</p>
+                  </div>
+                </div>
+                <mat-slide-toggle color="primary" checked></mat-slide-toggle>
+              </div>
+              <div class="security-item">
+                <div class="security-info">
+                  <mat-icon>schedule</mat-icon>
+                  <div>
+                    <h4>Session Timeout</h4>
+                    <p>Automatically log out after 30 minutes of inactivity</p>
+                  </div>
+                </div>
+                <mat-slide-toggle color="primary" checked></mat-slide-toggle>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <!-- Actions -->
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-raised-button color="primary">
+      <mat-icon>save</mat-icon>
+      Save Changes
+    </button>
+  </mat-dialog-actions>
+</div>

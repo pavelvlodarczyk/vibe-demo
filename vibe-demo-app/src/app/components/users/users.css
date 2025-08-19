@@ -1,0 +1,292 @@
+.users-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Header Section */
+.users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-content {
+  flex: 1;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 300;
+  color: #333;
+  margin: 0 0 8px 0;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+}
+
+.add-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  height: auto;
+}
+
+/* Filters Card */
+.filters-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+}
+
+.filters-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.search-field {
+  width: 100%;
+}
+
+.role-filter, .status-filter {
+  width: 100%;
+}
+
+/* Users Table Card */
+.users-table-card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.users-table {
+  width: 100%;
+}
+
+/* Table Header Styling */
+.mat-header-cell {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: #333;
+  padding: 16px 8px;
+}
+
+/* Table Cell Styling */
+.mat-cell {
+  padding: 12px 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* User Avatar */
+.user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.user-avatar mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+/* User Info */
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-name {
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.user-email {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Role Badges */
+.role-badge {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.role-admin {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.role-user {
+  background-color: #e8f5e8;
+  color: #2e7d32;
+}
+
+.role-moderator {
+  background-color: #fff3e0;
+  color: #ef6c00;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.status-active {
+  background-color: #e8f5e8;
+  color: #2e7d32;
+}
+
+.status-inactive {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.status-suspended {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+/* Actions Menu */
+.mat-menu-panel {
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.danger-action {
+  color: #f44336;
+}
+
+.danger-action mat-icon {
+  color: #f44336;
+}
+
+/* Paginator Styling */
+.mat-paginator {
+  background-color: #fafafa;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .filters-content {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .search-field {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .users-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .add-user-btn {
+    align-self: flex-start;
+  }
+  
+  .filters-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .page-title {
+    font-size: 24px;
+  }
+  
+  .users-table {
+    font-size: 12px;
+  }
+  
+  .mat-cell, .mat-header-cell {
+    padding: 8px 4px;
+  }
+  
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .user-avatar mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+  
+  .user-name {
+    font-size: 13px;
+  }
+  
+  .user-email {
+    font-size: 11px;
+  }
+  
+  .role-badge, .status-badge {
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+}
+
+/* Table Row Hover Effects */
+.mat-row:hover {
+  background-color: rgba(0,0,0,0.04);
+}
+
+/* Material Design Enhancements */
+.mat-card {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.mat-form-field {
+  font-size: 14px;
+}
+
+.mat-button, .mat-raised-button {
+  border-radius: 8px;
+}
+
+/* Animation for table rows */
+.mat-row {
+  transition: background-color 0.2s ease;
+}
+
+/* Custom scrollbar for table */
+.users-table-card ::-webkit-scrollbar {
+  height: 8px;
+}
+
+.users-table-card ::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.users-table-card ::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.users-table-card ::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
